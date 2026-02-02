@@ -263,10 +263,10 @@ def upload_file_handler(
             file.file,
             filename,
             {
-                "OpenWebUI-User-Email": user.email,
-                "OpenWebUI-User-Id": user.id,
-                "OpenWebUI-User-Name": user.name,
-                "OpenWebUI-File-Id": id,
+                "Tribal-User-Email": user.email,
+                "Tribal-User-Id": user.id,
+                "Tribal-User-Name": user.name,
+                "Tribal-File-Id": id,
             },
         )
 

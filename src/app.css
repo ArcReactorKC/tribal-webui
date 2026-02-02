@@ -33,6 +33,57 @@
 /* --app-text-scale is updated via the UI Scale slider (Interface.svelte) */
 :root {
 	--app-text-scale: 1;
+	--app-shell-bg: #eef2f6;
+	--app-content-bg: #f4f6f9;
+	--app-topbar-bg: #ffffff;
+	--app-topbar-border: #d7dde7;
+	--app-sidebar-bg: #2f3b52;
+	--app-sidebar-text: #e6edf7;
+	--app-sidebar-muted: #b4c0d3;
+	--app-sidebar-hover: #3b4a66;
+	--app-sidebar-active: #455a80;
+	--app-sidebar-border: #23304a;
+}
+
+:global(.dark) {
+	--app-shell-bg: #0f172a;
+	--app-content-bg: #111827;
+	--app-topbar-bg: #111827;
+	--app-topbar-border: #1f2937;
+	--app-sidebar-bg: #0b1528;
+	--app-sidebar-text: #e2e8f0;
+	--app-sidebar-muted: #94a3b8;
+	--app-sidebar-hover: #1f2a44;
+	--app-sidebar-active: #2b3a5c;
+	--app-sidebar-border: #1b2540;
+}
+
+.app-shell {
+	background-color: var(--app-shell-bg);
+	color: inherit;
+}
+
+.app-content {
+	background-color: var(--app-content-bg);
+}
+
+.app-topbar {
+	background-color: var(--app-topbar-bg);
+	border-bottom: 1px solid var(--app-topbar-border);
+}
+
+.app-sidebar {
+	background-color: var(--app-sidebar-bg);
+	color: var(--app-sidebar-text);
+	border-right: 1px solid var(--app-sidebar-border);
+}
+
+.app-sidebar-muted {
+	color: var(--app-sidebar-muted);
+}
+
+.app-sidebar-hover:hover {
+	background-color: var(--app-sidebar-hover);
 }
 
 html {
