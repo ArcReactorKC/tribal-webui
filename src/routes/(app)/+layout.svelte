@@ -44,6 +44,9 @@
 	import UpdateInfoToast from '$lib/components/layout/UpdateInfoToast.svelte';
 	import Spinner from '$lib/components/common/Spinner.svelte';
 	import { Shortcut, shortcuts } from '$lib/shortcuts';
+	import SidebarIcon from '$lib/components/icons/Sidebar.svelte';
+	import AppNotification from '$lib/components/icons/AppNotification.svelte';
+	import AdjustmentsHorizontal from '$lib/components/icons/AdjustmentsHorizontal.svelte';
 
 	const i18n = getContext('i18n');
 
@@ -52,6 +55,16 @@
 	let localDBChats = [];
 
 	let version;
+	const formatSegment = (segment: string) =>
+		segment
+			.replace(/-/g, ' ')
+			.replace(/\b\w/g, (char) => char.toUpperCase())
+			.trim();
+
+	$: breadcrumbSegments = $page.url.pathname.split('/').filter(Boolean);
+	$: breadcrumbLabel = breadcrumbSegments.length
+		? formatSegment(breadcrumbSegments[breadcrumbSegments.length - 1])
+		: 'Dashboard';
 
 	const clearChatInputStorage = () => {
 		const chatInputKeys = Object.keys(localStorage).filter((key) => key.startsWith('chat-input'));
@@ -318,9 +331,7 @@
 
 {#if $user}
 	<div class="app relative">
-		<div
-			class=" text-gray-700 dark:text-gray-100 bg-white dark:bg-gray-900 h-screen max-h-[100dvh] overflow-auto flex flex-row justify-end"
-		>
+		<div class="app-shell h-screen max-h-[100dvh] overflow-hidden flex flex-row justify-end">
 			{#if !['user', 'admin'].includes($user?.role)}
 				<AccountPending />
 			{:else}
@@ -382,7 +393,46 @@
 				<Sidebar />
 
 				{#if loaded}
-					<slot />
+					<div class="flex flex-1 flex-col min-w-0 max-h-[100dvh]">
+						<header class="app-topbar flex items-center justify-between px-4 py-3">
+							<div class="flex items-center gap-3">
+								<button
+									class="flex items-center justify-center rounded-md border border-transparent text-gray-500 hover:bg-gray-100/60 dark:text-gray-300 dark:hover:bg-gray-800/60 transition"
+									on:click={() => {
+										showSidebar.set(!$showSidebar);
+									}}
+									aria-label={$showSidebar ? 'Close Sidebar' : 'Open Sidebar'}
+								>
+									<SidebarIcon className="size-5" />
+								</button>
+
+								<div class="text-sm text-gray-500 dark:text-gray-400">
+									<span class="text-blue-600 dark:text-blue-400">Home</span>
+									<span class="mx-1 text-gray-400 dark:text-gray-500">/</span>
+									<span class="text-gray-700 dark:text-gray-200">{breadcrumbLabel}</span>
+								</div>
+							</div>
+
+							<div class="flex items-center gap-2">
+								<button
+									class="flex items-center justify-center rounded-full border border-transparent text-gray-500 hover:bg-gray-100/70 dark:text-gray-300 dark:hover:bg-gray-800/70 transition"
+									aria-label="Notifications"
+								>
+									<AppNotification className="size-5" />
+								</button>
+								<button
+									class="flex items-center justify-center rounded-full border border-transparent text-gray-500 hover:bg-gray-100/70 dark:text-gray-300 dark:hover:bg-gray-800/70 transition"
+									aria-label="Quick Settings"
+								>
+									<AdjustmentsHorizontal className="size-5" />
+								</button>
+							</div>
+						</header>
+
+						<main class="app-content flex-1 min-h-0 overflow-y-auto">
+							<slot />
+						</main>
+					</div>
 				{:else}
 					<div
 						class="w-full flex-1 h-full flex items-center justify-center {$showSidebar
